@@ -11,37 +11,11 @@
     <meta name="description"
         content="Ingeniería eléctrica, domótica, sistemas de refrigeración y diseño de infraestructura energética. ">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind compilado + tipografia Inter, servidos desde este mismo hosting.
+         Para regenerar tras editar clases: npm run build (ver tailwind.config.js) -->
+    <link rel="stylesheet" href="assets/css/styles.css">
 
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        brand: {
-                            black: '#0a0a0a',
-                            dark: '#111111',
-                            gray: '#222222',
-                            accent: '#ffffff'
-                        }
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/js/lucide.min.js" defer></script>
 
     <style>
         /* Fondo estilo 'Tech' abstracto */
@@ -132,7 +106,7 @@
 
             <div class="relative animate-float block mt-12 lg:mt-0">
                 <div class="relative z-10 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2670&auto=format&fit=crop"
+                    <img src="assets/images/hero-edificio.jpg"
                         alt="Edificio Moderno"
                         class="w-full h-auto object-cover opacity-100 hover:grayscale-0 transition-all duration-700">
 
@@ -469,7 +443,15 @@
                     <div class="flex items-center gap-5">
                         <div
                             class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center border border-white/10">
-                            <i data-lucide="instagram" class="text-white"></i>
+                            <!-- SVG inline: lucide v1 elimino los iconos de marcas,
+                                 asi que data-lucide="instagram" ya no renderiza nada. -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                            </svg>
                         </div>
                         <div>
                             <p class="text-xs text-gray-500 uppercase font-bold tracking-wider">Redes Sociales</p>
@@ -494,7 +476,9 @@
             </div>
 
             <div class="bg-brand-gray/50 backdrop-blur-sm p-8 rounded-3xl border border-white/10 shadow-2xl">
-                <form name="contacto-sh" method="POST" data-netlify="true">
+                <!-- El envio se hace por WhatsApp desde JS (sendWhatsAppMessage),
+                     no hay backend: por eso el form no lleva action ni method. -->
+                <form name="contacto-sh" onsubmit="return false;">
                     <div class="space-y-6">
                         <div>
                             <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Nombre Completo</label>
@@ -540,7 +524,10 @@
     </a>
 
     <script>
-        lucide.createIcons();
+        // lucide.min.js se carga con defer, asi que no bloquea el render.
+        // Los scripts defer se ejecutan antes de DOMContentLoaded, por lo que
+        // aqui `lucide` ya esta disponible.
+        document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
     </script>
 
     <script>

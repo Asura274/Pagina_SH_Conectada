@@ -1,0 +1,13 @@
+{
+  "name": "pagina-sh-conectada",
+  "version": "1.0.0",
+  "description": "Sitio web de SH Ingenieria de Calidad",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i src/input.css -o assets/css/styles.css --minify",
+    "watch": "tailwindcss -c tailwind.config.js -i src/input.css -o assets/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
